@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERAS - Repositório de Recursos Educacionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Cores personalizadas baseadas na identidade visual do TEDI */
+        .bg-tedi-light-blue { background-color: #8ab6d6; }
+        .text-tedi-light-blue { color: #8ab6d6; }
+        .border-tedi-light-blue { border-color: #8ab6d6; }
+        .bg-tedi-dark-blue { background-color: #2c3e50; }
+        .text-tedi-dark-blue { color: #2c3e50; }
+        .btn-primary {
+            background-color: #2c3e50;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #3e5169;
+        }
+        .btn-secondary {
+            background-color: #8ab6d6;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #a0c8e4;
+        }
+        #search-input::placeholder {
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Cabeçalho -->
+    <header class="bg-tedi-light-blue shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div>
+                <a href="#" class="text-white text-2xl font-bold">GERAS</a>
+                <p class="text-white text-sm">Repositório do Projeto TEDI</p>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-white hover:text-gray-200">Início</a>
+                <a href="#materiais" class="text-white hover:text-gray-200">Materiais</a>
+                <a href="#sobre" class="text-white hover:text-gray-200">Sobre</a>
+                <a href="#" class="bg-white text-tedi-dark-blue px-4 py-2 rounded-full font-semibold hover:bg-gray-200 transition-colors">Login Admin</a>
+            </div>
+            <!-- Menu Mobile -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2">
+            <a href="#" class="block text-white hover:text-gray-200">Início</a>
+            <a href="#materiais" class="block text-white hover:text-gray-200">Materiais</a>
+            <a href="#sobre" class="block text-white hover:text-gray-200">Sobre</a>
+            <a href="#" class="block bg-white text-tedi-dark-blue px-4 py-2 rounded-full font-semibold hover:bg-gray-200 transition-colors text-center">Login Admin</a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Seção de Boas-Vindas e Pesquisa -->
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-tedi-dark-blue mb-4">Recursos Educacionais Abertos</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">Encontre apostilas, jogos e outros materiais educativos desenvolvidos pelo projeto TEDI para a terceira idade.</p>
+            
+            <!-- Barra de Pesquisa -->
+            <div class="max-w-3xl mx-auto">
+                <div class="relative flex items-center">
+                    <div class="absolute left-0 pl-6 pointer-events-none flex items-center justify-center">
+                         <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input id="search-input" type="search" placeholder="Pesquisar por título ou palavra-chave..." class="w-full p-5 pl-16 text-lg text-gray-700 bg-white border-2 border-gray-300 rounded-xl shadow-sm focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Materiais -->
+        <section id="materiais">
+            <h2 class="text-3xl font-bold text-tedi-dark-blue mb-8 text-center md:text-left">Nossos Materiais</h2>
+            
+            <div id="materiais-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Os cards de materiais serão inseridos aqui pelo JavaScript -->
+            </div>
+            <div id="ver-mais-container" class="text-center mt-12">
+                <button id="ver-mais-btn" class="btn-primary font-bold py-3 px-8 rounded-full text-lg">Ver todos os materiais</button>
+            </div>
+            <div id="nenhum-resultado" class="hidden text-center mt-12 text-gray-600 text-lg">
+                <p>Nenhum material encontrado com os termos da sua busca.</p>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="sobre" class="mt-20 bg-white p-8 md:p-12 rounded-lg shadow-md">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-tedi-dark-blue mb-4">Sobre o Repositório GERAS</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    O GERAS (Gerenciador de Recursos Educacionais Abertos e Sustentáveis) é uma iniciativa para centralizar e facilitar o acesso a todos os materiais criados pelo <span class="font-semibold">Projeto TEDI (Tecnologia e Educação para a Terceira Idade)</span> da UTFPR. Nosso objetivo é oferecer um local único onde idosos, voluntários e a comunidade em geral possam encontrar, utilizar e compartilhar conhecimento, promovendo a inclusão digital e a autonomia da terceira idade.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-tedi-dark-blue text-white mt-16">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="mb-4 md:mb-0">
+                    <p class="font-semibold">Projeto TEDI</p>
+                    <p class="text-sm text-gray-300">Tecnologia e Educação para a Terceira Idade</p>
+                </div>
+                <div class="flex space-x-4 mb-4 md:mb-0">
+                     <a href="#" class="text-gray-300 hover:text-white">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white">
+                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.147 2 12.315 2zm-1.116 2.433c-1.004-.047-1.334-.06-3.32-.06s-2.316.013-3.32.06c-.998.047-1.58.21-2.02.385-.453.18-.8.396-1.15.748-.35.35-.566.7-.748 1.15-.176.44-.337 1.022-.385 2.02-.047 1.004-.06 1.334-.06 3.32s.013 2.316.06 3.32c.047.998.21 1.58.385 2.02.18.453.396.8.748 1.15.35.35.7.566 1.15.748.44.176 1.022.337 2.02.385 1.004.047 1.334.06 3.32.06s2.316-.013 3.32-.06c.998-.047 1.58-.21 2.02-.385.453-.18.8-.396 1.15-.748.35-.35.566-.7.748-1.15.176-.44.337-1.022.385-2.02.047-1.004.06-1.334.06-3.32s-.013-2.316-.06-3.32c-.047-.998-.21-1.58-.385-2.02-.18-.453-.396-.8-.748-1.15-.35-.35-.7-.566-1.15-.748-.44-.176-1.022-.337-2.02-.385-1.004-.047-1.334-.06-3.32-.06zm5.338 2.182a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 7.603a4.397 4.397 0 100 8.794 4.397 4.397 0 000-8.794zm-2.83 4.397a2.83 2.83 0 115.66 0 2.83 2.83 0 01-5.66 0z" clip-rule="evenodd" /></svg>
+                    </a>
+                </div>
+                <div>
+                     <img src="https://placehold.co/100x40/2c3e50/ffffff?text=UTFPR" alt="Logo UTFPR" class="h-10">
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-4 text-center text-sm text-gray-400">
+                <p>&copy; 2025 Projeto TEDI - Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DADOS ESTÁTICOS DOS MATERIAIS ---
+            const materiaisData = [
+                { id: 1, title: 'Apostila de WhatsApp', description: 'Aprenda a usar o WhatsApp para se comunicar com amigos e família.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 2, title: 'Jogo da Memória Digital', description: 'Exercite sua mente com este divertido jogo da memória no computador.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 3, title: 'Dicas de Segurança Online', description: 'Navegue na internet com mais confiança e proteja seus dados.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 4, title: 'Introdução ao Facebook', description: 'Conecte-se com pessoas e participe de grupos de interesse.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 5, title: 'Caça-Palavras Temático', description: 'Encontre palavras relacionadas a tecnologia e divirta-se.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 6, title: 'Como Usar o E-mail', description: 'Guia completo para enviar e receber e-mails de forma fácil.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 7, title: 'Guia de Compras Online', description: 'Faça compras seguras e aproveite as melhores ofertas.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 8, title: 'Sudoku para Iniciantes', description: 'Desafie seu raciocínio lógico com o clássico jogo de números.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 9, title: 'Videochamadas sem Segredo', description: 'Aprenda a fazer chamadas de vídeo com Google Meet e Zoom.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 10, title: 'Quiz sobre Tecnologia', description: 'Teste seus conhecimentos sobre o mundo digital de forma lúdica.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 11, title: 'Protegendo-se de Golpes', description: 'Identifique e evite os principais golpes aplicados na internet.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 12, title: 'Usando o YouTube', description: 'Encontre vídeos, músicas e tutoriais sobre qualquer assunto.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 13, title: 'Jogo dos 7 Erros Digital', description: 'Ache as diferenças em imagens e treine sua atenção.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 14, title: 'Fotografia com Celular', description: 'Dicas para tirar fotos incríveis usando apenas seu smartphone.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 15, title: 'Organizando seus Arquivos', description: 'Aprenda a criar pastas e organizar fotos e documentos.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 16, title: 'Palavras Cruzadas Online', description: 'Um passatempo clássico agora na tela do seu computador.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 17, title: 'Introdução ao Instagram', description: 'Compartilhe fotos e momentos com seus amigos e familiares.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 18, title: 'Como usar o Google Maps', description: 'Nunca mais se perca! Encontre lugares e rotas facilmente.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 19, title: 'Quebra-Cabeça Digital', description: 'Monte belas imagens e relaxe com este quebra-cabeça virtual.', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 20, title: 'Aplicativos Úteis para o Dia a Dia', description: 'Descubra apps que facilitam tarefas como ir ao banco e pedir comida.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 21, title: 'Curso Básico de Word', description: 'Aprenda a criar e formatar textos no editor mais popular do mundo.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 22, title: 'Jogo da Forca', description: 'Adivinhe a palavra secreta antes que seja tarde demais!', type: 'jogo', cta: 'Jogar Agora' },
+                { id: 23, title: 'Criando Senhas Seguras', description: 'Dicas essenciais para proteger todas as suas contas online.', type: 'dicas', cta: 'Ler Dicas' },
+                { id: 24, title: 'Conhecendo o Pix', description: 'Entenda como funciona e como usar o sistema de pagamentos.', type: 'apostila', cta: 'Ver e Baixar' },
+                { id: 25, title: 'Xadrez para Iniciantes', description: 'Aprenda os movimentos e estratégias básicas do xadrez.', type: 'jogo', cta: 'Jogar Agora' }
+            ];
+
+            // --- ELEMENTOS DO DOM ---
+            const grid = document.getElementById('materiais-grid');
+            const searchInput = document.getElementById('search-input');
+            const verMaisBtn = document.getElementById('ver-mais-btn');
+            const verMaisContainer = document.getElementById('ver-mais-container');
+            const nenhumResultadoMsg = document.getElementById('nenhum-resultado');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- VARIÁVEIS DE ESTADO ---
+            const ITENS_POR_PAGINA = 6;
+            let itensVisiveis = ITENS_POR_PAGINA;
+
+            // --- MAPA DE ÍCONES ---
+            const iconMap = {
+                'apostila': `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>`,
+                'jogo': `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+                'dicas': `<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>`
+            };
+            
+            // --- FUNÇÕES ---
+            const renderMateriais = (materiais) => {
+                grid.innerHTML = ''; // Limpa o grid antes de renderizar
+                
+                if (materiais.length === 0) {
+                    nenhumResultadoMsg.classList.remove('hidden');
+                } else {
+                    nenhumResultadoMsg.classList.add('hidden');
+                }
+
+                materiais.forEach(material => {
+                    const card = `
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                            <div class="p-6 flex-grow">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-tedi-light-blue p-3 rounded-full mr-4">
+                                        ${iconMap[material.type] || iconMap['apostila']}
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-tedi-dark-blue">${material.title}</h3>
+                                </div>
+                                <p class="text-gray-600 mb-6">${material.description}</p>
+                            </div>
+                            <div class="p-6 pt-0">
+                                <a href="#" class="w-full text-center block btn-secondary font-semibold py-2 px-4 rounded-lg">${material.cta}</a>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += card;
+                });
+            };
+
+            const handleSearch = () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                if (searchTerm) {
+                    const filteredMateriais = materiaisData.filter(m => 
+                        m.title.toLowerCase().includes(searchTerm) || 
+                        m.description.toLowerCase().includes(searchTerm)
+                    );
+                    renderMateriais(filteredMateriais);
+                    verMaisContainer.classList.add('hidden'); // Esconde o botão "ver mais" durante a busca
+                } else {
+                    // Se a busca estiver vazia, volta ao estado inicial
+                    renderMateriais(materiaisData.slice(0, itensVisiveis));
+                    if (itensVisiveis < materiaisData.length) {
+                       verMaisContainer.classList.remove('hidden');
+                    }
+                }
+            };
+
+            // --- EVENT LISTENERS ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            searchInput.addEventListener('input', handleSearch);
+
+            verMaisBtn.addEventListener('click', () => {
+                itensVisiveis = materiaisData.length;
+                renderMateriais(materiaisData);
+                verMaisContainer.classList.add('hidden');
+            });
+
+            // --- RENDERIZAÇÃO INICIAL ---
+            renderMateriais(materiaisData.slice(0, ITENS_POR_PAGINA));
+        });
+    </script>
+</body>
+</html>
+
