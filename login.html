@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login de Administrador - GERAS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-tedi-light-blue { background-color: #8ab6d6; }
+        .text-tedi-dark-blue { color: #2c3e50; }
+        .btn-primary {
+            background-color: #2c3e50;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #3e5169;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-md mx-auto p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8">
+            <div class="text-center mb-8">
+                 <a href="index.html" class="text-tedi-light-blue text-4xl font-bold">GERAS</a>
+                 <p class="text-gray-500 mt-2">Acesso Restrito de Administradores</p>
+            </div>
+            
+            <form id="login-form" novalidate>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 text-sm font-semibold mb-2">Email</label>
+                    <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 text-sm font-semibold mb-2">Senha</label>
+                    <input type="password" id="password" name="password" placeholder="********" class="w-full px-4 py-3 text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition" required>
+                </div>
+                
+                <!-- Mensagem de Erro -->
+                <div id="error-message" class="text-red-600 text-center text-sm mb-4 h-5"></div>
+
+                <div>
+                    <button type="submit" class="w-full btn-primary font-bold py-3 px-4 rounded-lg text-lg">Entrar</button>
+                </div>
+            </form>
+        </div>
+         <p class="text-center text-gray-500 text-xs mt-6">
+            &copy; 2025 Projeto TEDI - Todos os direitos reservados.
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('error-message');
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault(); // Impede o envio padrão do formulário
+                errorMessage.textContent = ''; // Limpa a mensagem de erro
+
+                const email = emailInput.value;
+                const password = passwordInput.value;
+
+                if (!email || !password) {
+                    errorMessage.textContent = 'Por favor, preencha todos os campos.';
+                    return;
+                }
+
+                try {
+                    // Carrega os dados dos administradores do arquivo JSON
+                    const response = await fetch('admins.json');
+                    if (!response.ok) {
+                        throw new Error('Não foi possível carregar os dados dos administradores.');
+                    }
+                    const admins = await response.json();
+
+                    // Procura por um administrador com o email e senha correspondentes
+                    const admin = admins.find(admin => admin.email === email && admin.password === password);
+
+                    if (admin) {
+                        // Se encontrar, redireciona para o painel de administração
+                        alert('Login bem-sucedido!');
+                        window.location.href = 'admin-dashboard.html';
+                    } else {
+                        // Se não encontrar, exibe uma mensagem de erro
+                        errorMessage.textContent = 'Email ou senha inválidos.';
+                    }
+
+                } catch (error) {
+                    console.error('Erro no processo de login:', error);
+                    errorMessage.textContent = 'Ocorreu um erro. Tente novamente mais tarde.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

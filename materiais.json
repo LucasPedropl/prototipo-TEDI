@@ -1,0 +1,177 @@
+[
+	{
+		"id": 1,
+		"title": "Apostila de WhatsApp",
+		"description": "Aprenda a usar o WhatsApp para se comunicar com amigos e família.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 2,
+		"title": "Jogo da Memória Digital",
+		"description": "Exercite sua mente com este divertido jogo da memória no computador.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 3,
+		"title": "Dicas de Segurança Online",
+		"description": "Navegue na internet com mais confiança e proteja seus dados.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 4,
+		"title": "Introdução ao Facebook",
+		"description": "Conecte-se com pessoas e participe de grupos de interesse.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 5,
+		"title": "Caça-Palavras Temático",
+		"description": "Encontre palavras relacionadas a tecnologia e divirta-se.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 6,
+		"title": "Como Usar o E-mail",
+		"description": "Guia completo para enviar e receber e-mails de forma fácil.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 7,
+		"title": "Guia de Compras Online",
+		"description": "Faça compras seguras e aproveite as melhores ofertas.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 8,
+		"title": "Sudoku para Iniciantes",
+		"description": "Desafie seu raciocínio lógico com o clássico jogo de números.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 9,
+		"title": "Videochamadas sem Segredo",
+		"description": "Aprenda a fazer chamadas de vídeo com Google Meet e Zoom.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 10,
+		"title": "Quiz sobre Tecnologia",
+		"description": "Teste seus conhecimentos sobre o mundo digital de forma lúdica.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 11,
+		"title": "Protegendo-se de Golpes",
+		"description": "Identifique e evite os principais golpes aplicados na internet.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 12,
+		"title": "Usando o YouTube",
+		"description": "Encontre vídeos, músicas e tutoriais sobre qualquer assunto.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 13,
+		"title": "Jogo dos 7 Erros Digital",
+		"description": "Ache as diferenças em imagens e treine sua atenção.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 14,
+		"title": "Fotografia com Celular",
+		"description": "Dicas para tirar fotos incríveis usando apenas seu smartphone.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 15,
+		"title": "Organizando seus Arquivos",
+		"description": "Aprenda a criar pastas e organizar fotos e documentos.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 16,
+		"title": "Palavras Cruzadas Online",
+		"description": "Um passatempo clássico agora na tela do seu computador.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 17,
+		"title": "Introdução ao Instagram",
+		"description": "Compartilhe fotos e momentos com seus amigos e familiares.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 18,
+		"title": "Como usar o Google Maps",
+		"description": "Nunca mais se perca! Encontre lugares e rotas facilmente.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 19,
+		"title": "Quebra-Cabeça Digital",
+		"description": "Monte belas imagens e relaxe com este quebra-cabeça virtual.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 20,
+		"title": "Aplicativos Úteis para o Dia a Dia",
+		"description": "Descubra apps que facilitam tarefas como ir ao banco e pedir comida.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 21,
+		"title": "Curso Básico de Word",
+		"description": "Aprenda a criar e formatar textos no editor mais popular do mundo.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 22,
+		"title": "Jogo da Forca",
+		"description": "Adivinhe a palavra secreta antes que seja tarde demais!",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	},
+	{
+		"id": 23,
+		"title": "Criando Senhas Seguras",
+		"description": "Dicas essenciais para proteger todas as suas contas online.",
+		"type": "dicas",
+		"cta": "Ler Dicas"
+	},
+	{
+		"id": 24,
+		"title": "Conhecendo o Pix",
+		"description": "Entenda como funciona e como usar o sistema de pagamentos.",
+		"type": "apostila",
+		"cta": "Ver e Baixar"
+	},
+	{
+		"id": 25,
+		"title": "Xadrez para Iniciantes",
+		"description": "Aprenda os movimentos e estratégias básicas do xadrez.",
+		"type": "jogo",
+		"cta": "Jogar Agora"
+	}
+]

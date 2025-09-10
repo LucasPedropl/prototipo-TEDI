@@ -1,0 +1,10 @@
+[
+	{
+		"email": "admin@geras.com",
+		"password": "admin123"
+	},
+	{
+		"email": "professor@utfpr.edu.br",
+		"password": "senhaforte456"
+	}
+]

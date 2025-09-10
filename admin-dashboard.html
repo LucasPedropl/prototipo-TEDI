@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Painel Admin - GERAS</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			body {
+				font-family: 'Inter', sans-serif;
+			}
+			.bg-tedi-light-blue {
+				background-color: #8ab6d6;
+			}
+			.text-tedi-dark-blue {
+				color: #2c3e50;
+			}
+			.btn-logout {
+				background-color: #e74c3c;
+				color: white;
+				transition: background-color 0.3s ease;
+			}
+			.btn-logout:hover {
+				background-color: #c0392b;
+			}
+			.btn-primary {
+				background-color: #2c3e50;
+				color: white;
+				transition: background-color 0.3s ease;
+			}
+			.btn-primary:hover {
+				background-color: #3e5169;
+			}
+		</style>
+	</head>
+	<body class="bg-gray-100 min-h-screen">
+		<!-- Cabeçalho -->
+		<header class="bg-tedi-light-blue shadow-md">
+			<nav
+				class="container mx-auto px-6 py-3 flex justify-between items-center"
+			>
+				<div>
+					<a href="index.html" class="text-white text-2xl font-bold"
+						>GERAS - Painel Admin</a
+					>
+				</div>
+				<div class="flex gap-3">
+					<a
+						href="index.html"
+						class="btn-primary px-4 py-2 rounded-full font-semibold transition-colors"
+						>Página Inicial</a
+					>
+					<a
+						href="login.html"
+						class="btn-logout px-4 py-2 rounded-full font-semibold transition-colors"
+						>Sair</a
+					>
+				</div>
+			</nav>
+		</header>
+
+		<!-- Conteúdo Principal -->
+		<main class="container mx-auto px-6 py-12">
+			<section class="text-center mb-12">
+				<h1
+					class="text-4xl md:text-5xl font-bold text-tedi-dark-blue mb-4"
+				>
+					Bem-vindo, Administrador!
+				</h1>
+				<p class="text-lg text-gray-600 max-w-3xl mx-auto">
+					Utilize o formulário abaixo para adicionar novos materiais
+					educativos ao repositório.
+				</p>
+			</section>
+
+			<!-- Formulário de Criação de Material -->
+			<div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+				<h2
+					class="text-2xl font-bold text-tedi-dark-blue mb-6 border-b pb-4"
+				>
+					Adicionar Novo Material
+				</h2>
+
+				<form id="add-material-form" novalidate>
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+						<!-- Campo Título -->
+						<div class="md:col-span-2">
+							<label
+								for="title"
+								class="block text-gray-700 text-sm font-semibold mb-2"
+								>Título do Material</label
+							>
+							<input
+								type="text"
+								id="title"
+								name="title"
+								placeholder="Ex: Apostila de WhatsApp"
+								class="w-full px-4 py-3 text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition"
+								required
+							/>
+						</div>
+
+						<!-- Campo Descrição -->
+						<div class="md:col-span-2">
+							<label
+								for="description"
+								class="block text-gray-700 text-sm font-semibold mb-2"
+								>Descrição Curta</label
+							>
+							<textarea
+								id="description"
+								name="description"
+								rows="4"
+								placeholder="Uma breve explicação sobre o conteúdo do material."
+								class="w-full px-4 py-3 text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition"
+								required
+							></textarea>
+						</div>
+
+						<!-- Campo Tipo de Material -->
+						<div>
+							<label
+								for="type"
+								class="block text-gray-700 text-sm font-semibold mb-2"
+								>Tipo de Material</label
+							>
+							<select
+								id="type"
+								name="type"
+								class="w-full px-4 py-3 text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition"
+								required
+							>
+								<option value="">Selecione um tipo</option>
+								<option value="apostila">Apostila</option>
+								<option value="jogo">Jogo</option>
+								<option value="dicas">Dicas</option>
+							</select>
+						</div>
+
+						<!-- Campo Texto do Botão (CTA) -->
+						<div>
+							<label
+								for="cta"
+								class="block text-gray-700 text-sm font-semibold mb-2"
+								>Texto do Botão (CTA)</label
+							>
+							<input
+								type="text"
+								id="cta"
+								name="cta"
+								placeholder="Ex: Baixar Agora"
+								class="w-full px-4 py-3 text-gray-700 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-tedi-light-blue focus:border-transparent outline-none transition"
+								required
+							/>
+						</div>
+					</div>
+
+					<!-- Mensagem de feedback -->
+					<div
+						id="feedback-message"
+						class="text-center mt-6 h-6"
+					></div>
+
+					<!-- Botão de Envio -->
+					<div class="mt-8 text-right">
+						<button
+							type="submit"
+							class="btn-primary font-bold py-3 px-8 rounded-lg text-lg"
+						>
+							Cadastrar Material
+						</button>
+					</div>
+				</form>
+			</div>
+		</main>
+
+		<script>
+			document.addEventListener('DOMContentLoaded', () => {
+				const form = document.getElementById('add-material-form');
+				const feedbackMessage =
+					document.getElementById('feedback-message');
+
+				form.addEventListener('submit', (event) => {
+					event.preventDefault();
+					feedbackMessage.textContent = '';
+					feedbackMessage.classList.remove(
+						'text-green-600',
+						'text-red-600'
+					);
+
+					const title = document.getElementById('title').value.trim();
+					const description = document
+						.getElementById('description')
+						.value.trim();
+					const type = document.getElementById('type').value;
+					const cta = document.getElementById('cta').value.trim();
+
+					if (!title || !description || !type || !cta) {
+						feedbackMessage.textContent =
+							'Por favor, preencha todos os campos.';
+						feedbackMessage.classList.add('text-red-600');
+						return;
+					}
+
+					// Cria um objeto com os dados do novo material
+					const newMaterial = {
+						// O ID deveria ser gerado de forma única, aqui usamos um timestamp para simulação
+						id: Date.now(),
+						title,
+						description,
+						type,
+						cta,
+					};
+
+					console.log('Novo material a ser adicionado:', newMaterial);
+
+					// --- SIMULAÇÃO DE ENVIO PARA O SERVIDOR ---
+					// Em uma aplicação real, aqui você faria uma requisição (fetch POST)
+					// para um backend que iria ler o arquivo 'materiais.json', adicionar o novo
+					// item e salvar o arquivo novamente no servidor.
+					// Como o JavaScript no navegador não pode escrever arquivos no servidor
+					// diretamente, apenas simulamos o sucesso.
+
+					feedbackMessage.textContent =
+						'Material cadastrado com sucesso!';
+					feedbackMessage.classList.add('text-green-600');
+
+					// Limpa o formulário após o sucesso
+					form.reset();
+
+					// Remove a mensagem de sucesso após alguns segundos
+					setTimeout(() => {
+						feedbackMessage.textContent = '';
+					}, 4000);
+				});
+			});
+		</script>
+	</body>
+</html>
